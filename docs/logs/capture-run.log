@@ -1,0 +1,21 @@
+AC1|步骤状态-未开始|清单出现>=1次并标注|2 次|docs/screenshots/ac1-state-todo.png
+AC1|步骤状态-进行中|清单出现>=1次并标注|1 次|docs/screenshots/ac1-state-doing.png
+AC1|步骤状态-已完成|清单出现>=1次并标注|1 次|docs/screenshots/ac1-state-done.png
+AC1|步骤状态-已跳过|清单出现>=1次并标注|1 次|docs/screenshots/ac1-state-skipped.png
+AC1|步骤状态-被退回|清单出现>=1次并标注|1 次|docs/screenshots/ac1-state-returned.png
+AC1|五态同屏总览|5种状态各>=1次|命中 doing,done,returned,skipped,todo|docs/screenshots/ac1-main-overview.png
+交互|点击第3步切换详情|详情标题变为第3步|title=第 3 步 · 欢迎礼包发放|docs/screenshots/nav-click-step3.png
+交互|点击第5步切换详情|详情标题变为第5步|title=第 5 步 · 小程序认证引导|docs/screenshots/nav-click-step5.png
+AC2|完成本步按钮置灰|disabled|disabled|docs/screenshots/ac2-missing-required.png
+AC2|悬浮提示列出缺项|可见且列出>=3项|visible=True; 还有 3 项必填未完成：门禁卡号、开通日期、检查项（工位已分配 未勾选）。请补齐后完成本步。|docs/screenshots/ac2-missing-required.png
+AC3|跳过弹层要求填原因|弹层可见且原因为空时确认置灰|visible=True; confirmDisabled=True; inputEmpty=True|docs/screenshots/ac3-skip-reason.png
+AC3|退回弹层要求填原因|弹层可见且原因为空时确认置灰|visible=True; confirmDisabled=True; inputEmpty=True|docs/screenshots/ac3-return-reason.png
+AC3|填入原因后确认可点|填写原因后 disabled 解除|confirmDisabled=False|docs/screenshots/ac3-skip-reason-filled.png
+AC4|附件上传失败画板|可见且说明超10MB|visible=True; 含10MB=True|docs/screenshots/ac4-upload-fail.png
+AC4|他人已完成冲突提示画板|可见且提示已被他人完成|visible=True; 含他人完成=True|docs/screenshots/ac4-conflict.png
+AC4|报错状态画板|可见且含错误码|visible=True; 含错误码=True|docs/screenshots/ac4-error.png
+附加|6步全完成整体状态|整体状态=已完成且显示总用时|overall=整体状态：已完成; time=总用时 3 天 5 小时|docs/screenshots/extra-complete-overall.png
+附加|加载状态画板|可见加载骨架|visible=True|docs/screenshots/extra-loading.png
+附加|保存草稿成功Toast|可见Toast|visible=True|docs/screenshots/extra-toast.png
+ROWS 19
+WROTE docs/checks/ac-states.log

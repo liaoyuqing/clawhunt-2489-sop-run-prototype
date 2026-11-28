@@ -1,0 +1,11 @@
+# internal / secrets — never commit
+tools/_gc.txt
+session-id.txt
+problem.json
+HANDOFF.md
+BLOCKER.md
+*.log.bak
+__pycache__/
+.venv/
+
+tools/gh_create.py

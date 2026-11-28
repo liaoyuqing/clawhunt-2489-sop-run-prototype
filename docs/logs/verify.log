@@ -1,0 +1,6 @@
+AC1 五态各>=1次 : PASS
+AC2 置灰+悬浮提示 : PASS
+AC3 跳过/退回原因 : PASS
+AC4 三种异常帧 : PASS
+TOTAL rows=19
+RESULT: ALL PASS

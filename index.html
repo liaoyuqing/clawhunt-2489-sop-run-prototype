@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WB-SOP-RUN 新会员入驻 SOP 执行页原型</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef0f3;color:rgba(0,0,0,.87);font-size:14px;line-height:1.5}
+.topbar{height:60px;background:#fff;border-bottom:1px solid #e7e7e7;display:flex;align-items:center;padding:0 22px;gap:14px}
+.brand{font-weight:700;font-size:16px;color:#0052d9}
+.crumb{color:#888;font-size:13px}
+.spacer{flex:1}
+.overall{font-size:13px;padding:4px 12px;border-radius:14px;font-weight:600}
+.overall.doing{background:#e8f0fe;color:#0052d9}
+.overall.done{background:#e8f8ef;color:#00874a}
+.meta{font-size:12px;color:#888}
+.layout{display:flex;height:calc(100vh - 60px)}
+.left{width:360px;background:#fff;border-right:1px solid #e7e7e7;overflow:auto;padding:14px 16px}
+.left-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.left-sub{font-size:12px;color:#888;margin-bottom:12px}
+.legend{border:1px dashed #b7c4dd;background:#f7f9fd;border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.legend-title{font-size:12px;font-weight:700;color:#3a4a66;margin-bottom:6px}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0;color:#555}
+.legend-row .who{margin-left:auto;color:#999}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sw-todo{background:#b8bcc2}.sw-doing{background:#0052d9}.sw-done{background:#00a870}.sw-skipped{background:#e37318}.sw-returned{background:#d54941}
+.step-item{border:1px solid #e7e7e7;border-radius:8px;padding:11px 12px;margin-bottom:10px;position:relative;background:#fff}
+.step-item.active{border-color:#0052d9;box-shadow:0 0 0 2px rgba(0,82,217,.15)}
+.step-item .row1{display:flex;align-items:center;gap:8px}
+.step-no{width:22px;height:22px;border-radius:50%;background:#f0f2f5;color:#666;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step-name{font-weight:600}
+.pill{font-size:12px;padding:2px 9px;border-radius:10px;margin-left:auto;font-weight:600}
+.pill.done{background:#e8f8ef;color:#00874a}
+.pill.doing{background:#e8f0fe;color:#0052d9}
+.pill.todo{background:#f0f1f3;color:#6b7280}
+.pill.skipped{background:#fff2e6;color:#b35b00}
+.pill.returned{background:#fdecec;color:#d54941}
+.step-meta{font-size:12px;color:#8b8f96;margin-top:6px;display:flex;gap:14px}
+.step-note{font-size:12px;margin-top:6px;padding:5px 8px;border-radius:5px;background:#fdecec;color:#b23b34}
+.step-note.skip{background:#fff5ea;color:#a35a10}
+.anno{font-size:11px;color:#8a6d3b;background:#fff8e6;border:1px dashed #e6c983;border-radius:4px;padding:0 5px;margin-left:6px}
+.right{flex:1;overflow:auto;padding:20px 26px 120px}
+.detail-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.detail-title{font-size:19px;font-weight:700}
+.detail-sub{font-size:12px;color:#888;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e7e7e7;border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;color:#222}
+.desc{font-size:13px;color:#555;line-height:1.7}
+.check-item{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+.box{width:16px;height:16px;border:1.5px solid #bbb;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.box.on{background:#0052d9;border-color:#0052d9}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;margin-bottom:5px;color:#333}
+.req{color:#d54941;margin-left:2px}
+.field input{width:100%;max-width:360px;height:34px;border:1px solid #d9d9d9;border-radius:5px;padding:0 10px;font-size:13px}
+.field input.err{border-color:#d54941;background:#fff7f7}
+.hint{font-size:12px;color:#d54941;margin-top:4px}
+.drop{border:1.5px dashed #cfd6e0;border-radius:8px;padding:18px;text-align:center;color:#888;font-size:13px;background:#fafbfc}
+.drop b{color:#0052d9}
+.file{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;border:1px solid #eee;border-radius:6px;margin-top:8px;background:#fff}
+.file .tag{font-size:11px;background:#eef2f8;color:#3a4a66;border-radius:4px;padding:1px 6px}
+.file.bad{border-color:#f0b8b3;background:#fff6f5}
+.file.bad .tag{background:#fdecec;color:#d54941}
+.note-area{width:100%;min-height:56px;border:1px solid #d9d9d9;border-radius:6px;padding:8px 10px;font-size:13px;resize:vertical}
+.bottombar{position:fixed;left:0;right:0;bottom:0;height:74px;background:#fff;border-top:1px solid #e7e7e7;display:flex;align-items:center;gap:12px;padding:0 26px;z-index:20}
+.bottombar .info{font-size:12px;color:#999}
+.btn{height:38px;padding:0 18px;border-radius:6px;border:1px solid #d9d9d9;background:#fff;font-size:14px;cursor:pointer;color:#333}
+.btn.primary{background:#0052d9;border-color:#0052d9;color:#fff}
+.btn.primary:disabled{background:#e6e9ef;border-color:#e6e9ef;color:#a9adb5;cursor:not-allowed}
+.btn.ghost{background:#fff}
+.btn.warn{color:#d54941;border-color:#f0b8b3}
+.btn.ghost:disabled{color:#a9adb5;cursor:not-allowed}
+.tooltip{position:relative;display:inline-block}
+.tip-bubble{position:absolute;bottom:48px;left:0;background:#2b2f36;color:#fff;font-size:12px;padding:9px 12px;border-radius:6px;width:320px;line-height:1.6;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tip-bubble:after{content:"";position:absolute;bottom:-5px;left:26px;border:6px solid transparent;border-top-color:#2b2f36;border-bottom:0}
+.tip-bubble b{color:#ffd666}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:40}
+.modal{background:#fff;border-radius:10px;width:460px;padding:22px 24px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h2{font-size:17px;margin-bottom:8px}
+.modal p{font-size:13px;color:#666;margin-bottom:14px}
+.modal textarea{width:100%;min-height:84px;border:1px solid #d9d9d9;border-radius:6px;padding:9px 10px;font-size:13px;resize:vertical}
+.modal .mhint{font-size:12px;color:#d54941;margin-top:6px}
+.modal .mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#e8f8ef;color:#00794a;border:1px solid #b7e6cd;border-radius:8px;padding:11px 20px;font-size:14px;font-weight:600;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:#fff4f3;border:1px solid #f5c4bf;color:#c0392b;border-radius:8px;padding:12px 14px;font-size:13px;margin-top:10px}
+.banner .ico{flex:0 0 auto;font-weight:700}
+.center-frame{height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f7f8fa}
+.spinner{width:34px;height:34px;border:3px solid #dbe3f0;border-top-color:#0052d9;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.errbox{background:#fff;border:1px solid #f0b8b3;border-radius:12px;padding:30px 42px;text-align:center;max-width:520px}
+.errbox .code{font-size:12px;color:#b23b34;margin-bottom:6px}
+.errbox h2{font-size:19px;margin-bottom:8px}
+.errbox p{color:#777;font-size:13px;margin-bottom:18px}
+.skeleton{width:520px;max-width:80vw}
+.sk-line{height:14px;background:#e6e9ef;border-radius:6px;margin:12px 0;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var v = q.get("v") || "main";
+  var base = [
+    {no:1,name:"签约确认",owner:"王敏",due:"2026-11-20 18:00",s:"done"},
+    {no:2,name:"门禁与工位开通",owner:"李强",due:"2026-11-22 18:00",s:"doing"},
+    {no:3,name:"欢迎礼包发放",owner:"赵磊",due:"2026-11-25 18:00",s:"todo"},
+    {no:4,name:"入驻欢迎会",owner:"陈晨",due:"2026-11-27 18:00",s:"returned",note:"退回原因：场地确认单缺失，请补齐后重新提交"},
+    {no:5,name:"小程序认证引导",owner:"孙悦",due:"2026-11-28 18:00",s:"skipped",note:"跳过原因：会员暂不需要小程序认证"},
+    {no:6,name:"首月回访",owner:"周洋",due:"2026-12-05 18:00",s:"todo"}
+  ];
+  var STXT = {done:"已完成",doing:"进行中",todo:"未开始",skipped:"已跳过",returned:"被退回"};
+  var LEGEND = [["todo","未开始","第 3、6 步"],["doing","进行中","第 2 步"],["done","已完成","第 1 步"],["skipped","已跳过","第 5 步"],["returned","被退回","第 4 步"]];
+  var steps = base.slice();
+  var overallText = "进行中", overallCls = "doing";
+  var showMissing = false, modal = null, frame = null, toast = false, allDone = false;
+  if (v === "complete") { steps = base.map(function(x){var y=Object.assign({},x);y.s="done";y.note=null;return y;}); overallText="已完成"; overallCls="done"; allDone=true; }
+  if (v === "invalid") { showMissing = true; }
+  if (v === "skipreason") { modal = "skip"; }
+  if (v === "returnreason") { modal = "return"; }
+  if (v === "conflict") { modal = "conflict"; }
+  if (v === "uploadfail") { frame = "uploadfail"; }
+  if (v === "error") { frame = "error"; }
+  if (v === "loading") { frame = "loading"; }
+  if (v === "toast") { toast = true; }
+
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c];}); }
+
+  function stepList(){
+    var h = "";
+    h += "<div class=\"legend\"><div class=\"legend-title\">五种步骤状态 · 图例（AC1 标注）</div>";
+    LEGEND.forEach(function(g){ h += "<div class=\"legend-row\"><span class=\"swatch sw-"+g[0]+"\"></span><span>"+g[1]+"</span><span class=\"who\">"+g[2]+"</span></div>"; });
+    h += "</div>";
+    steps.forEach(function(st){
+      var active = (st.no === 2 && !allDone) ? " active" : "";
+      h += "<div class=\"step-item"+active+"\" data-testid=\"step-item\" data-step=\""+st.no+"\" data-step-status=\""+st.s+"\">";
+      h += "<div class=\"row1\"><span class=\"step-no\">"+st.no+"</span><span class=\"step-name\">"+esc(st.name)+"</span>";
+      h += "<span class=\"pill "+st.s+"\" data-testid=\"step-pill\" data-status-text=\""+STXT[st.s]+"\">"+STXT[st.s]+"</span></div>";
+      h += "<div class=\"step-meta\"><span>负责人 "+esc(st.owner)+"</span><span>截止 "+esc(st.due)+"</span></div>";
+      if (st.note) { var cls = st.s === "skipped" ? "step-note skip" : "step-note"; h += "<div class=\""+cls+"\">"+esc(st.note)+"</div>"; }
+      h += "<div class=\"anno\">状态标注："+STXT[st.s]+"</div>";
+      h += "</div>";
+    });
+    return h;
+  }
+
+  function detail(){
+    var missing = showMissing;
+    var checked = missing ? 1 : 3;
+    var cardno = missing ? "" : "MJ-2026-0831";
+    var opendate = missing ? "" : "2026-11-21";
+    var h = "";
+    h += "<div class=\"detail-head\"><div class=\"detail-title\">第 2 步 · 门禁与工位开通</div><span class=\"pill doing\">进行中</span></div>";
+    h += "<div class=\"detail-sub\">执行单 SOP-RUN-2026-0091 · 新会员入驻 SOP · 会员企业：星澜科技有限公司（虚构）</div>";
+    h += "<div class=\"card\"><h3>操作说明</h3><div class=\"desc\">核对签约信息后，为新会员办入门禁卡并分配工位。门禁卡号须与物业系统一致；开通日期为门禁生效日。完成后请上传门禁授权照片或登记表。</div></div>";
+    h += "<div class=\"card\"><h3>检查项（须全部勾选）</h3>";
+    var items = ["门禁卡已制作","工位已分配","网络与工位电源已开通"];
+    items.forEach(function(it,ix){ var on = ix < checked; h += "<div class=\"check-item\" data-testid=\"check-item\" data-checked=\""+(on?"1":"0")+"\"><span class=\"box "+(on?"on":"")+"\">"+(on?"✓":"")+"</span><span>"+it+"</span></div>"; });
+    h += "</div>";
+    h += "<div class=\"card\"><h3>必填表单</h3>";
+    h += "<div class=\"field\"><label>门禁卡号<span class=\"req\">*</span></label><input data-testid=\"f-cardno\" class=\""+(missing?"err":"")+"\" value=\""+cardno+"\" placeholder=\"如 MJ-2026-0000\"/>"+(missing?"<div class=\"hint\">该项为必填</div>":"")+"</div>";
+    h += "<div class=\"field\"><label>开通日期<span class=\"req\">*</span></label><input data-testid=\"f-opendate\" class=\""+(missing?"err":"")+"\" value=\""+opendate+"\" placeholder=\"如 2026-11-21\"/>"+(missing?"<div class=\"hint\">该项为必填</div>":"")+"</div>";
+    h += "<div class=\"field\"><label>工位编号（选填）</label><input data-testid=\"f-seat\" value=\"A-318\"/></div>";
+    h += "</div>";
+    h += "<div class=\"card\"><h3>附件上传（支持 图片 / PDF，单个 ≤ 10MB）</h3>";
+    h += "<div class=\"drop\" data-testid=\"dropzone\">点击或拖拽上传 · <b>图片(png/jpg)</b> 或 <b>PDF</b> · 单个文件不超过 10MB</div>";
+    if (frame === "uploadfail") {
+      h += "<div class=\"banner\" data-testid=\"upload-error\"><span class=\"ico\">!</span><span>附件上传失败：<b>工位照片.png</b> 大小 12.6MB，超过单个文件 10MB 上限，已拒绝上传。请压缩后重试，或改用 PDF。</span></div>";
+      h += "<div class=\"file bad\" data-testid=\"file-row-bad\"><span class=\"tag\">上传失败</span><span>工位照片.png</span><span style=\"margin-left:auto;color:#d54941\">12.6MB / 限 10MB</span></div>";
+    }
+    h += "<div class=\"file\"><span class=\"tag\">图片</span><span>入驻登记表.pdf</span><span style=\"margin-left:auto;color:#999\">1.2MB</span></div>";
+    h += "<div class=\"file\"><span class=\"tag\">图片</span><span>门禁授权照片.jpg</span><span style=\"margin-left:auto;color:#999\">2.4MB</span></div>";
+    h += "</div>";
+    h += "<div class=\"card\"><h3>备注</h3><textarea class=\"note-area\" data-testid=\"note\" placeholder=\"补充说明（选填）\">门禁卡已交予会员对接人。</textarea></div>";
+    return h;
+  }
+
+  function bottom(){
+    var disabled = showMissing;
+    var h = "<div class=\"bottombar\">";
+    h += "<div class=\"tooltip\">";
+    if (showMissing) {
+      h += "<div class=\"tip-bubble\" data-testid=\"missing-tooltip\">还有 <b>3 项</b>必填未完成：<b>门禁卡号</b>、<b>开通日期</b>、<b>检查项</b>（工位已分配 未勾选）。请补齐后完成本步。</div>";
+    }
+    h += "<button class=\"btn primary\" data-testid=\"complete-btn\" "+(disabled?"disabled":"")+">完成本步</button>";
+    h += "</div>";
+    h += "<button class=\"btn\" data-testid=\"save-btn\">保存草稿</button>";
+    h += "<button class=\"btn\" data-testid=\"transfer-btn\">转交</button>";
+    h += "<button class=\"btn warn\" data-testid=\"skip-btn\">跳过本步</button>";
+    h += "<button class=\"btn warn\" data-testid=\"return-btn\">退回上一步</button>";
+    h += "<div class=\"spacer\"></div><div class=\"info\">必填项校验实时生效 · 自动保存草稿</div>";
+    h += "</div>";
+    return h;
+  }
+
+  function modalHTML(){
+    if (modal !== "conflict" && modal !== "skip" && modal !== "return") { return ""; }
+    if (modal === "conflict") {
+      return "<div class=\"overlay\" data-testid=\"conflict-modal\"><div class=\"modal\"><h2>执行单已被他人完成</h2><p>该执行单已被 <b>陈晨</b> 于 2026-11-22 10:12 完成。你本次的编辑未保存，请刷新查看最新进度。</p><div class=\"mfoot\"><button class=\"btn\">查看详情</button><button class=\"btn primary\">刷新页面</button></div></div></div>";
+    }
+    var isSkip = modal === "skip";
+    var title = isSkip ? "跳过本步" : "退回上一步";
+    var desc = isSkip ? "跳过后该步骤标记为「已跳过」，须填写跳过原因。" : "退回后上一步将标记为「被退回」，须填写退回原因。";
+    var ph = isSkip ? "请填写跳过原因（必填）" : "请填写退回原因（必填）";
+    return "<div class=\"overlay\" data-testid=\"reason-modal\"><div class=\"modal\">"+
+      "<h2>"+title+"</h2><p>"+desc+"</p>"+
+      "<textarea data-testid=\"reason-input\" placeholder=\""+ph+"\"></textarea>"+
+      "<div class=\"mhint\" data-testid=\"reason-hint\">原因不能为空，未填写原因无法提交</div>"+
+      "<div class=\"mfoot\"><button class=\"btn\">取消</button>"+
+      "<button class=\"btn primary\" data-testid=\"reason-confirm\" disabled>确认"+(isSkip?"跳过":"退回")+"（需填写原因）</button></div></div></div>";
+  }
+
+  function frameHTML(){
+    if (frame === "loading") {
+      return "<div class=\"center-frame\" data-testid=\"loading-frame\"><div class=\"spinner\"></div><div class=\"skeleton\"><div class=\"sk-line\" style=\"width:60%\"></div><div class=\"sk-line\"></div><div class=\"sk-line\" style=\"width:80%\"></div></div><div style=\"color:#888\">正在加载执行单…</div></div>";
+    }
+    if (frame === "error") {
+      return "<div class=\"center-frame\" data-testid=\"error-frame\"><div class=\"errbox\"><div class=\"code\">错误码 SOP-RUN-5001</div><h2>加载执行单失败</h2><p>服务暂时不可用，请稍后重试。若持续失败请联系管理员并提供错误码。</p><button class=\"btn primary\">重新加载</button></div></div>";
+    }
+    return "";
+  }
+
+  var app = document.getElementById("app");
+  if (frame === "loading" || frame === "error") {
+    app.innerHTML = frameHTML();
+  } else {
+    var h = "";
+    h += "<div class=\"topbar\"><span class=\"brand\">WB-SOP-RUN</span><span class=\"crumb\">知识库与 SOP 工作台 / 新会员入驻 SOP / 执行单 SOP-RUN-2026-0091</span><span class=\"spacer\"></span>";
+    h += "<span class=\"meta\" data-testid=\"total-time\">"+(allDone?"总用时 3 天 5 小时":"已用时 1 天 6 小时")+"</span>";
+    h += "<span class=\"overall "+overallCls+"\" data-testid=\"overall-status\">整体状态："+overallText+"</span></div>";
+    h += "<div class=\"layout\"><div class=\"left\"><div class=\"left-title\">新会员入驻 SOP</div><div class=\"left-sub\">共 6 步 · 会员企业：星澜科技有限公司（虚构）</div>"+stepList()+"</div>";
+    h += "<div class=\"right\"><div id=\"detail-panel\">"+detail()+"</div></div></div>";
+    h += bottom();
+    if (toast) { h += "<div class=\"toast\" data-testid=\"toast\">草稿已保存 · 12:03</div>"; }
+    h += modalHTML();
+    app.innerHTML = h;
+  }
+  // ---- interactive wiring (clickable prototype) ----
+  function bind(sel, fn){ var el = document.querySelector(sel); if (el) el.addEventListener('click', fn); }
+  bind('[data-testid=skip-btn]', function(){ location.search = '?v=skipreason'; });
+  bind('[data-testid=return-btn]', function(){ location.search = '?v=returnreason'; });
+  bind('[data-testid=save-btn]', function(){ location.search = '?v=toast'; });
+  bind('[data-testid=transfer-btn]', function(){ location.search = '?v=conflict'; });
+  var ri = document.querySelector('[data-testid=reason-input]');
+  var rc = document.querySelector('[data-testid=reason-confirm]');
+  var rh = document.querySelector('[data-testid=reason-hint]');
+  if (ri && rc) {
+    var sync = function(){ var ok = ri.value.trim().length > 0; rc.disabled = !ok; if (rh) rh.style.visibility = ok ? 'hidden' : 'visible'; };
+    ri.addEventListener('input', sync); sync();
+  }
+  // ---- step navigation: clicking a step renders its own detail panel ----
+  var STEPS = {1:'签约确认',3:'欢迎礼包发放',4:'入驻欢迎会',5:'小程序认证引导',6:'首月回访'};
+  function detailFor(no, name, s){
+    var h = '';
+    var L = {done:'已完成',doing:'进行中',todo:'未开始',skipped:'已跳过',returned:'被退回'};
+    h += '<div class="detail-head"><div class="detail-title">第 '+no+' 步 · '+name+'</div><span class="pill '+(s||'todo')+'" data-testid="detail-status">'+(L[s]||'未开始')+'</span></div>';
+    h += '<div class="detail-sub">执行单 SOP-RUN-2026-0091 · 新会员入驻 SOP · 会员企业：星澜科技有限公司（虚构）</div>';
+    h += '<div class="card"><h3>操作说明</h3><div class="desc">这是「'+name+'」步骤的操作说明占位文本。原型演示用，实际内容由 SOP 模板下发。</div></div>';
+    h += '<div class="card"><h3>检查项（须全部勾选）</h3>';
+    h += '<div class="check-item"><span class="box on">✓</span><span>对照 SOP 清单完成本步要点</span></div>';
+    h += '<div class="check-item"><span class="box"></span><span>上传相关凭证附件</span></div></div>';
+    h += '<div class="card"><h3>必填表单</h3><div class="field"><label>办理人<span class="req">*</span></label><input value="王敏"/></div></div>';
+    h += '<div class="card"><h3>附件上传（支持 图片 / PDF，单个 ≤ 10MB）</h3><div class="drop">点击或拖拽上传 · <b>图片(png/jpg)</b> 或 <b>PDF</b> · 单个文件不超过 10MB</div></div>';
+    h += '<div class="card"><h3>备注</h3><textarea class="note-area" placeholder="补充说明（选填）"></textarea></div>';
+    return h;
+  }
+  var navItems = document.querySelectorAll('[data-testid=step-item]');
+  navItems.forEach(function(it){
+    it.style.cursor = 'pointer';
+    it.addEventListener('click', function(){
+      var no = parseInt(it.getAttribute('data-step'), 10);
+      var panel = document.getElementById('detail-panel');
+      if (!panel) return;
+      if (no === 2) { panel.innerHTML = detail(); return; }
+      var stt = null; steps.forEach(function(z){ if (z.no === no) stt = z.s; });
+      panel.innerHTML = detailFor(no, STEPS[no] || '', stt);
+      navItems.forEach(function(x){ x.classList.remove('active'); });
+      it.classList.add('active');
+      scrollTo(0,0);
+    });
+  });
+  window.__SOP_STATE__ = { v: v, steps: steps, overall: overallText };
+})();
+</script>
+</body>
+</html>
