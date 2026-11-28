@@ -7,7 +7,7 @@
 ## 交付内容
 
 - `index.html` —— 单文件静态可点击原型（无构建、无依赖、无后端）。用一个查询参数 `?v=` 切换不同画板/状态，便于逐条验收截图。
-- `docs/screenshots/` —— 16 张截图，覆盖全部验收点（每张都对应 `docs/checks/ac-states.log` 中的一行）。
+- `docs/screenshots/` —— 18 张截图，覆盖全部验收点（每张都对应 `docs/checks/ac-states.log` 中的一行）。
 - `docs/checks/ac-states.log` —— 机器可读证据，字段固定为 `AC编号|状态项|期望值|实测值|证据文件`（平台只读文本、不解析图片，此文件是 AC 的文本依据）。
 - `docs/INTERACTION.md` —— 交互说明（可点击路径、五态定义、校验规则、异常状态）。
 - `tools/capture.py` —— Playwright 截图 + 逐条断言脚本，重生所有截图与 `ac-states.log`。
@@ -31,7 +31,7 @@ python -m playwright install chromium
 ```
 # 1) 重新生成全部截图 + 逐条实测证据（约 10 秒）
 python tools/capture.py
-# 预期：末行 "WROTE .../docs/checks/ac-states.log"，退出码 0；docs/screenshots 生成 16 张 png
+# 预期：末行 "WROTE docs/checks/ac-states.log"，退出码 0；docs/screenshots 生成 18 张 png
 
 # 2) 校验 AC1–AC4 是否都有机器可读证据
 python tools/verify.py
